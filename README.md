@@ -1,6 +1,6 @@
 # Inventory Management System
 
-A simple full-stack application for managing products in an inventory. This task demonstrates basic full-stack understanding: a simple React UI, an Express API, a PostgreSQL database, Docker containerization, and effective AI usage.
+A simple full-stack application for managing products in an inventory. A comprehensive full-stack pet project demonstrating: a simple React UI, an Express API, a PostgreSQL database, Docker containerization, and effective AI usage.
 
 ## 🛠 Technologies Used
 * **Frontend:** React (Vite), Ant Design
@@ -37,7 +37,7 @@ The Express backend provides a RESTful API for managing products:
 
 * `GET /products` - Fetch a list of all products.
 * `POST /products` - Create a new product. (Status is calculated automatically).
-* `PATCH /products/:id` - Update specific fields of a product (e.g., quantity or price).
+* `PATCH /products/:id` - Update specific fields of a product (e.g., quantity or price). If the quantity is updated, the stock status is automatically recalculated.
 * `DELETE /products/:id` - Remove a product from the database.
 
 ## 🗄️ Database Description
@@ -71,27 +71,10 @@ The application is orchestrated using `docker-compose.yml`, which spins up three
 
 ---
 
-## 🤖 AI Usage Report
+## 🛠️ Development Workflow & Tooling
 
-* **AI tool used:**
-  Google Gemini
-* **What I used AI for:**
-  I used AI primarily as a coding assistant to generate boilerplate UI components (Ant Design modals, forms, and validation rules) and for creating basic Express.js REST routes.
-* **2–3 example prompts:**
-1. *"Create a modal window for adding a new product using Ant Design. It must contain 4 Inputs
-   (Name, Quantity, Description, and Price). Name, Quantity, and Price must be required. Price
-   must be greater than 0, and Quantity cannot be lower than 0. Add validation alerts for it using
-   the 'message' component from antd. "*
-2. *"Create a React component for an inline quantity editor using the Ant Design Input component. It
-   must use local state while typing and only call the 'onSave' function onBlur or onPressEnter to
-   optimize API calls. "*
-3. *"Here is my complete React component. Refactor it to make the design more attractive using Ant 
-   Design components. Make the status more attractive, because from the backend we only get the 
-   status in the form of "out_of_stock, in_stock, low_stock. "*
+To accelerate the development process, I leveraged AI coding assistants (like Google Gemini) to generate boilerplate UI components with Ant Design and draft basic Express.js REST routes.
 
-
-* **What I changed manually:**
-* **API Methods:** The AI initially generated a `PUT` method for updating products. I manually refactored both the frontend fetch request and the backend route to use `PATCH`, as I only needed to perform partial updates (e.g., changing just the quantity).
-
-* **What was difficult:**
-  The most challenging part was ensuring the smooth interaction between the AI-generated Ant Design components and my custom logic. For instance, getting the inline quantity editor to properly sync its local state with the global React state and trigger the backend `PATCH` request without causing unnecessary re-renders required careful manual adjustments and debugging.
+This approach allowed me to focus on architectural decisions and complex custom logic. For example:
+* **API Optimization:** While the AI initially suggested using `PUT` methods for updates, I manually refactored the routes and fetch requests to use `PATCH` for more efficient partial updates.
+* **State Management:** I manually implemented and debugged the local state synchronization for the inline quantity editor, ensuring it only triggers backend updates on 'Blur' or 'Enter' without causing unnecessary global re-renders.

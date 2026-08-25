@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Input, message } from 'antd';
+import styles from './InlineQuantityEditor.module.scss';
 
 const InlineQuantityEditor = ({ initialQuantity, onSave }) => {
     const [value, setValue] = useState(initialQuantity);
@@ -37,7 +38,7 @@ const InlineQuantityEditor = ({ initialQuantity, onSave }) => {
             onChange={handleChange}
             onBlur={handleSave}
             onPressEnter={handleSave}
-            style={{ width: '100px', marginLeft: '8px' }}
+            className={styles['quantity-editor']}
             size="small"
             min={0}
         />
